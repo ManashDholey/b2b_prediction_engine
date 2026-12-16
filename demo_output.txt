@@ -1,0 +1,28 @@
+Extreme AOV outliers: 27
+Welch t-test: t=-5.8225, p=8.945e-09
+
+Regression test metrics:
+                Model      MAE     RMSE    R2
+                  OLS 1199.023 1714.214 0.693
+                  GLS 1193.139 1823.725 0.652
+                  GLM 1160.355 2167.344 0.509
+              LassoCV 1169.787 1696.096 0.699
+         ElasticNetCV 1169.787 1696.096 0.699
+RandomForestRegressor 1109.335 1603.194 0.731
+
+Classification test metrics (threshold=0.60):
+ROC_AUC=0.859, F1=0.718
+
+Saved bundle: /mnt/data/b2b_prediction_engine/artifacts/prediction_engine.joblib
+
+Online inference (reloaded models):
+customer_id      OLS      GLS       GLM  LassoCV  ElasticNetCV  RandomForestRegressor  win_back_probability      tag
+    NEW-001 1092.112 1843.714  1219.224 1356.858      1356.858               1483.660                 0.835 Win-Back
+    NEW-002 8282.662 7195.302 16704.189 7894.632      7894.632               8690.621                 0.131   Expand
+    NEW-003 2209.826 2058.128  1936.846 2220.363      2220.363               2991.299                 0.325   Expand
+
+Interview talking points:
+1. OLS is an interpretable baseline; feasible GLS handles unequal variance;
+   Gamma GLM models positive, skewed revenue with a log link.
+2. Lasso/Elastic Net regularize coefficients; random forest captures nonlinearities.
+3. Balanced RF classification ranks win-back candidates; persistence separates serving from training.
